@@ -1,0 +1,68 @@
+---
+title: "SponsorBlock settings"
+description: "Configure SponsorBlock segment categories, skip modes, toast notifications, and privacy behaviour in TizenTube."
+---
+
+[SponsorBlock](https://sponsor.ajay.app/) is a crowdsourced database of video segments that viewers can skip. TizenTube integrates SponsorBlock natively and applies it to every video you watch.
+
+Enable or disable SponsorBlock entirely with the **Enable SponsorBlock** toggle (`enableSponsorBlock`). When disabled, no API requests are made and no segments are loaded.
+
+## Skip modes
+
+Each segment category can operate in one of two modes:
+
+**Auto-skip** — the video jumps past the segment silently as soon as it starts. You can optionally see a brief toast notification when this happens (controlled by `enableSponsorBlockToasts`).
+
+**Manual skip** — instead of jumping automatically, a toast prompt appears so you can choose whether to skip. Categories in the `sponsorBlockManualSkips` array use this mode.
+
+<Note>
+  Auto-skip and manual skip only apply to categories that are enabled. If a category is disabled (its `enableSponsorBlock*` toggle is off), segments of that category are ignored entirely — no prompt is shown.
+</Note>
+
+The default `sponsorBlockManualSkips` value is `['intro', 'outro', 'filler']`, meaning those three categories prompt you rather than skip automatically, even though their auto-skip toggles are on.
+
+## Segment categories
+
+| Category | Config key | Default | Progress bar color | Description |
+|----------|-----------|---------|-------------------|-------------|
+| `sponsor` | `enableSponsorBlockSponsor` | `true` | Green (`#00d400`) | Paid promotion content embedded within the video |
+| `intro` | `enableSponsorBlockIntro` | `true` | Cyan (`#00ffff`) | Intro animation, logo card, or music jingle |
+| `outro` | `enableSponsorBlockOutro` | `true` | Dark blue (`#0202ed`) | Outro, credits, or end cards at the end of the video |
+| `interaction` | `enableSponsorBlockInteraction` | `true` | Purple (`#cc00ff`) | Calls to like, subscribe, or follow |
+| `selfpromo` | `enableSponsorBlockSelfPromo` | `true` | Yellow (`#ffff00`) | Self-promotion not paid for by a third party (e.g. own merch, Patreon) |
+| `preview` | `enableSponsorBlockPreview` | `true` | Steel blue (`#008fd6`) | Recap of previous content or preview of upcoming content |
+| `filler` | `enableSponsorBlockFiller` | `false` | Violet (`#7300FF`) | Tangents or filler that don't contribute to the video's topic |
+| `music_offtopic` | `enableSponsorBlockMusicOfftopic` | `true` | Orange (`#ff9900`) | Non-music sections in a music video (e.g. spoken intros) |
+| `poi_highlight` | `enableSponsorBlockHighlight` | `true` | Crimson (`#9b044c`) | The most interesting or important moment in the video |
+
+<Note>
+  The `poi_highlight` (highlight) category is special — it does not skip anything. Instead, it adds a **Skip to Highlight** button to the player transport controls so you can jump directly to the best part of the video.
+</Note>
+
+## Toast notifications
+
+When `enableSponsorBlockToasts` is `true`, a brief overlay notification appears each time a segment is auto-skipped, identifying the category name (e.g. "Skipping sponsored segment"). This gives you visibility into what was skipped without interrupting playback.
+
+Toasts also appear for manual-skip prompts, letting you confirm or dismiss the skip.
+
+<Tip>
+  If you find toast notifications distracting, disable `enableSponsorBlockToasts`. Segments will still be skipped — you just won't see the overlay.
+</Tip>
+
+## Progress bar overlay
+
+TizenTube draws colored markers directly on the video timeline to show where segments are located. Each category has its own color (see the table above). The overlay is rendered on top of the standard YouTube progress bar and respects the visibility of player transport controls.
+
+For `poi_highlight`, the marker is drawn as a single vertical line rather than a filled range, since it marks a point rather than a span.
+
+## Privacy
+
+TizenTube uses the SponsorBlock privacy-preserving lookup API. Rather than sending the full video ID, it sends the first 4 characters of the SHA-256 hash of the video ID:
+
+```javascript
+// From mods/features/sponsorblock.js
+const videoHash = sha256(this.videoID).substring(0, 4);
+fetch(`https://sponsor.ajay.app/api/skipSegments/${videoHash}?categories=...`);
+```
+
+The server returns all videos whose hash prefix matches, and TizenTube filters locally for the exact video. This means the SponsorBlock server never learns which specific video you are watching.

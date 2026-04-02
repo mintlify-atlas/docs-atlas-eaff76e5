@@ -1,0 +1,68 @@
+---
+title: "Ad blocker"
+description: "How TizenTube removes ads from YouTube TV on Samsung Tizen TVs."
+---
+
+TizenTube's ad blocker removes ads from YouTube TV before they ever reach the screen. It is enabled by default and requires no configuration.
+
+<Note>
+  The ad blocker is a minimal reimplementation of the [uBlock Origin](https://github.com/uBlockOrigin/uAssets/blob/3497eebd440f4871830b9b45af0afc406c6eb593/filters/filters.txt#L116) filter rule for YouTube TV. Credit goes to the uBlock Origin project.
+</Note>
+
+## How it works
+
+TizenTube patches `JSON.parse` globally so that every YouTube API response is intercepted and cleaned before YouTube TV processes it. Ad-related fields are cleared or nulled out at the data layer — no DOM manipulation required.
+
+```javascript
+const origParse = JSON.parse;
+JSON.parse = function () {
+  const r = origParse.apply(this, arguments);
+  if (r.adPlacements && adBlockEnabled) r.adPlacements = [];
+  if (r.playerAds && adBlockEnabled) r.playerAds = false;
+  if (r.adSlots && adBlockEnabled) r.adSlots = [];
+  // ...
+  return r;
+};
+```
+
+## What gets blocked
+
+### Always blocked (when ad blocker is on)
+
+| Target | How it's removed |
+|--------|-----------------|
+| Video ads | `adPlacements` array cleared |
+| Player ads | `playerAds` set to `false` |
+| Ad slots | `adSlots` array cleared |
+| Home screen masthead ad | `adSlotRenderer` entries filtered from `sectionListRenderer` |
+| Shelf-level ad slots | `adSlotRenderer` entries filtered from each shelf's item list |
+| Shorts ads | Entries with `reelWatchEndpoint.adClientParams.isAd` filtered from the reel feed |
+
+### Configurable overlays
+
+These are separate from the core ad blocker and have their own toggle in **TizenTube Settings**:
+
+| Feature | Config key | Default |
+|---------|-----------|---------|
+| Paid promotion overlay | `enablePaidPromotionOverlay` | On |
+| Sign-in reminder nudge | `enableSigninReminder` | Off |
+| End screen cards | `enableHideEndScreenCards` | Off |
+| "You there?" renderer | `enableYouThereRenderer` | On |
+
+<Tip>
+  To hide the paid promotion banner that appears at the start of some videos, disable **Paid promotion overlay** in TizenTube Settings.
+</Tip>
+
+## Configuration
+
+The ad blocker is controlled by a single toggle:
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableAdBlock` | `true` | Enables all core ad blocking |
+
+To toggle it, open **TizenTube Settings** and select **Ad Block**.
+
+<Warning>
+  Disabling the ad blocker restores all YouTube TV ads, including video pre-rolls, masthead banners, and Shorts ads.
+</Warning>

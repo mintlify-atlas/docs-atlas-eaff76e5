@@ -1,0 +1,60 @@
+---
+title: "DeArrow"
+description: "Replace clickbait titles and thumbnails with community-voted alternatives using DeArrow."
+---
+
+[DeArrow](https://dearrow.ajay.app/) is a community-driven database that replaces sensationalized YouTube titles and thumbnails with accurate, neutral alternatives voted on by users. TizenTube integrates DeArrow into the YouTube TV browse interface, replacing tiles as they load.
+
+Title replacement is enabled by default. Thumbnail replacement is off by default.
+
+## How it works
+
+TizenTube patches the `JSON.parse` handler (the same one used by the ad blocker) to intercept YouTube API responses containing video tile data. For each tile, it fetches branding data from the DeArrow API and replaces the title and/or thumbnail before YouTube TV renders them.
+
+```javascript
+fetch(`https://sponsor.ajay.app/api/branding?videoID=${videoID}`)
+  .then(res => res.json())
+  .then(data => {
+    if (data.titles.length > 0) {
+      const mostVoted = data.titles.reduce(
+        (max, title) => max.votes > title.votes ? max : title
+      );
+      item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText
+        = mostVoted.title;
+    }
+    // thumbnail replacement if enabled...
+  });
+```
+
+The **most-voted** title and thumbnail are selected from the API response.
+
+## Title replacement
+
+When `enableDeArrow` is on, TizenTube fetches a community title for every video tile on the home screen, search results, subscriptions feed, and continuation loads. If a community title is available and has votes, it replaces the original title in the tile metadata before the tile is rendered.
+
+## Thumbnail replacement
+
+When `enableDeArrowThumbnails` is on, TizenTube also replaces the tile thumbnail. Community thumbnails are served from a dedicated CDN:
+
+```
+https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID={id}&time={timestamp}
+```
+
+The most-voted thumbnail timestamp from the branding API is used. Thumbnails are delivered at 1280×640 resolution.
+
+<Note>
+  Thumbnail replacement is disabled by default because it adds an additional network request per tile and may slow down feed loading on older TVs.
+</Note>
+
+## Configuration
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableDeArrow` | `true` | Replace video titles with community alternatives |
+| `enableDeArrowThumbnails` | `false` | Replace video thumbnails with community alternatives |
+
+Both options are available under **TizenTube Settings → DeArrow**.
+
+<Tip>
+  If you want cleaner titles without the extra thumbnail requests, leave `enableDeArrowThumbnails` off and only enable `enableDeArrow`.
+</Tip>

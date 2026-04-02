@@ -1,97 +1,65 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "TizenTube"
+description: "Ad-free YouTube TV for your Samsung Tizen TV — with SponsorBlock, DeArrow, Picture-in-Picture, and more."
 ---
 
-## Setting up
+TizenTube is a [TizenBrew](https://github.com/reisxd/TizenBrew) module that transforms YouTube TV on your Samsung Tizen TV. It removes ads completely, integrates SponsorBlock for skipping sponsored segments, adds Picture-in-Picture mode, DeArrow community titles and thumbnails, and dozens of quality-of-life improvements — all configurable from a built-in settings menu.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="circle-info" href="/introduction">
+    Learn what TizenTube is, how it works, and what it can do for you.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Get TizenTube installed on your Tizen TV in minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Set up TizenBrew, install TizenTube, and start watching ad-free.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Features" icon="stars" href="/features/ad-blocker">
+    Explore ad blocking, SponsorBlock, PiP, DeArrow, and more.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What TizenTube does
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="Ad Blocker" icon="shield" href="/features/ad-blocker">
+    Removes video ads, banner ads, masthead ads, and Shorts ads from YouTube TV.
+  </Card>
+  <Card title="SponsorBlock" icon="forward" href="/features/sponsorblock">
+    Automatically skips sponsored segments, intros, outros, and more.
+  </Card>
+  <Card title="DeArrow" icon="eye-slash" href="/features/dearrow">
+    Replaces clickbait titles and thumbnails with community-sourced alternatives.
+  </Card>
+  <Card title="Picture-in-Picture" icon="clone" href="/features/picture-in-picture">
+    Watch videos in a floating overlay while browsing the YouTube TV interface.
+  </Card>
+  <Card title="Video Player Controls" icon="sliders" href="/features/video-player">
+    Set preferred quality, codec, playback speed, and automatic frame rate.
+  </Card>
+  <Card title="UI Customization" icon="palette" href="/features/ui-customization">
+    Custom themes, screen dimming, sidebar customization, and more.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Get started
 
-## Need inspiration?
+<Steps>
+  <Step title="Install TizenBrew">
+    Follow the [TizenBrew setup guide](/guides/tizenbrew-setup) to install TizenBrew on your Samsung Tizen TV. TizenTube runs as a TizenBrew module.
+  </Step>
+  <Step title="Add TizenTube">
+    TizenTube is included with TizenBrew by default. If it's not on your home screen, add `@foxreis/tizentube` as an NPM module in the TizenBrew module manager.
+  </Step>
+  <Step title="Launch and watch">
+    Open TizenTube from the TizenBrew home screen. YouTube TV launches with ads removed automatically — no further setup needed.
+  </Step>
+  <Step title="Configure to your taste">
+    Open **TizenTube Settings** from within YouTube TV to customize SponsorBlock categories, video quality, themes, and more.
+  </Step>
+</Steps>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Looking for an Android TV version? Check out [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) — it brings all TizenTube features to Android TV devices.
+</Note>

@@ -1,0 +1,45 @@
+---
+title: "Installation"
+description: "Install TizenTube on your Samsung Tizen TV."
+---
+
+## Prerequisites
+
+- A Samsung Tizen TV supported by TizenBrew
+- [TizenBrew](https://github.com/reisxd/TizenBrew) installed on that TV
+
+If you haven't set up TizenBrew yet, complete that first — TizenTube runs inside it.
+
+## Install TizenTube
+
+<Steps>
+  <Step title="Install TizenBrew">
+    Follow the instructions at [github.com/reisxd/TizenBrew](https://github.com/reisxd/TizenBrew) to install TizenBrew on your TV. TizenBrew is the module runner that hosts TizenTube.
+  </Step>
+  <Step title="Check for TizenTube on the home screen">
+    TizenTube ships as `@foxreis/tizentube` and is included with TizenBrew by default. After TizenBrew is installed, open it and look for **TizenTube** on the home screen.
+  </Step>
+  <Step title="Add TizenTube manually (if not present)">
+    If TizenTube is not on the home screen:
+
+    1. Open **TizenBrew Module Manager**.
+    2. Select **Add module**.
+    3. Enter `@foxreis/tizentube` as the NPM module name.
+    4. Confirm and wait for the module to install.
+  </Step>
+  <Step title="Launch TizenTube">
+    Select **TizenTube** from the TizenBrew home screen. YouTube TV opens with ad blocking and SponsorBlock active immediately — no additional configuration is required to start watching.
+  </Step>
+</Steps>
+
+## Casting to your TV
+
+TizenTube runs a DIAL service on port **8085** that lets you cast YouTube videos from another device (phone, computer, etc.) to your TV, the same way you would with a Chromecast. The service advertises itself as `TizenTube` on your local network.
+
+<Note>
+  Casting requires both your TV and the casting device to be on the same local network.
+</Note>
+
+## Android TV
+
+If you have an Android TV instead of a Samsung Tizen TV, use [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt). It provides the same features and is distributed as a standalone APK.

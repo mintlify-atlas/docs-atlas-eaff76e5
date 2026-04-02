@@ -1,0 +1,90 @@
+---
+title: "SponsorBlock"
+description: "Skip sponsored segments, intros, outros, and more using the SponsorBlock community database."
+---
+
+[SponsorBlock](https://sponsor.ajay.app/) is a community-driven database of timestamps that mark non-content segments in YouTube videos — sponsored promotions, intros, outros, interaction reminders, and more. TizenTube integrates SponsorBlock directly into YouTube TV, letting you auto-skip or manually skip these segments without leaving the video player.
+
+SponsorBlock is enabled by default (`enableSponsorBlock: true`).
+
+## Segment categories
+
+TizenTube supports all SponsorBlock segment categories. Each category has a color that appears as a marker on the progress bar.
+
+| Category | Color | Description |
+|----------|-------|-------------|
+| Sponsor | <span style={{color:'#00d400'}}>■</span> `#00d400` | Paid promotion or sponsor read |
+| Intro | <span style={{color:'#00ffff'}}>■</span> `#00ffff` | Opening title card or intro sequence |
+| Outro | <span style={{color:'#0202ed'}}>■</span> `#0202ed` | End card, credits, or outro |
+| Interaction reminder | <span style={{color:'#cc00ff'}}>■</span> `#cc00ff` | Like/subscribe/comment prompts |
+| Self-promotion | <span style={{color:'#ffff00'}}>■</span> `#ffff00` | Creator promoting their own content or merchandise |
+| Preview | <span style={{color:'#008fd6'}}>■</span> `#008fd6` | Recap or preview of the video's content |
+| Filler | <span style={{color:'#7300FF'}}>■</span> `#7300FF` | Tangents or filler content unrelated to the topic |
+| Non-music section | <span style={{color:'#ff9900'}}>■</span> `#ff9900` | Non-music portion in a music video |
+| Highlight | <span style={{color:'#9b044c'}}>■</span> `#9b044c` | The most important moment in the video (point marker) |
+
+## Progress bar overlay
+
+When SponsorBlock data is available, colored markers appear on the video progress bar. Each marker corresponds to a segment category using the colors above. The highlight (`poi_highlight`) is shown as a thin vertical line rather than a filled bar.
+
+The overlay is injected into the `ytlr-redux-connect-ytlr-progress-bar` element and automatically re-attaches if YouTube TV removes it.
+
+## Skip modes
+
+Each category can be set to one of three behaviors:
+
+- **Auto-skip** — TizenTube jumps past the segment automatically when it starts. A toast notification appears if **SponsorBlock toasts** is enabled.
+- **Manual-skip** — A skip prompt appears on screen at the segment start. You decide whether to skip.
+- **Off** — The segment is shown on the progress bar but TizenTube takes no action.
+
+### Default skip configuration
+
+| Category | Auto-skip | Manual-skip |
+|----------|-----------|-------------|
+| Sponsor | On | Off |
+| Intro | On | On |
+| Outro | On | On |
+| Interaction | On | Off |
+| Self-promotion | On | Off |
+| Preview | On | Off |
+| Filler | Off | On |
+| Non-music section | On | Off |
+
+<Note>
+  The manual-skip defaults (`intro`, `outro`, `filler`) are stored in `sponsorBlockManualSkips`. You can change these in **TizenTube Settings → SponsorBlock → Manual skip categories**.
+</Note>
+
+## Highlight button
+
+When a `poi_highlight` segment exists and **SponsorBlock highlight** is enabled, a **Skip to highlight** button is added to the player transport controls. Pressing it jumps directly to the marked moment.
+
+| Config key | Default |
+|-----------|---------|
+| `enableSponsorBlockHighlight` | `true` |
+
+## Privacy
+
+TizenTube uses a **4-character hash prefix** of the video ID when querying the SponsorBlock API. The full video ID is never sent to the server — only a prefix that matches a small set of videos, preserving your viewing privacy.
+
+```
+GET https://sponsor.ajay.app/api/skipSegments/{4-char-hash}?categories=[...]
+```
+
+The response contains all videos whose ID starts with that prefix. TizenTube then filters locally to find the correct video.
+
+## Configuration reference
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableSponsorBlock` | `true` | Enables SponsorBlock globally |
+| `enableSponsorBlockToasts` | `true` | Shows a toast when a segment is skipped |
+| `enableSponsorBlockSponsor` | `true` | Auto-skip sponsor segments |
+| `enableSponsorBlockIntro` | `true` | Auto-skip intro segments |
+| `enableSponsorBlockOutro` | `true` | Auto-skip outro segments |
+| `enableSponsorBlockInteraction` | `true` | Auto-skip interaction reminders |
+| `enableSponsorBlockSelfPromo` | `true` | Auto-skip self-promotion segments |
+| `enableSponsorBlockPreview` | `true` | Auto-skip preview/recap segments |
+| `enableSponsorBlockFiller` | `false` | Auto-skip filler segments |
+| `enableSponsorBlockMusicOfftopic` | `true` | Auto-skip non-music sections |
+| `enableSponsorBlockHighlight` | `true` | Show skip-to-highlight button |
+| `sponsorBlockManualSkips` | `['intro', 'outro', 'filler']` | Categories that show a manual-skip prompt |

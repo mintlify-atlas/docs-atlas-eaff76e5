@@ -1,0 +1,70 @@
+---
+title: "TizenBrew setup"
+description: "Install TizenBrew and add TizenTube as a module on your Samsung Tizen TV."
+---
+
+TizenTube is a module that runs inside [TizenBrew](https://github.com/reisxd/TizenBrew) — a framework for loading and managing userscript-based modules on Samsung Tizen TVs. You must install TizenBrew before you can run TizenTube.
+
+## What is TizenBrew?
+
+TizenBrew is an application framework for Tizen TVs that loads NPM-hosted modules as userscripts injected into web apps. It handles module discovery, updates, and key input routing, giving modules like TizenTube access to the YouTube TV web interface at runtime.
+
+TizenTube is published as [`@foxreis/tizentube`](https://www.npmjs.com/package/@foxreis/tizentube) (version 1.13.2) and is included with TizenBrew by default.
+
+## Install TizenBrew
+
+<Steps>
+  <Step title="Follow the TizenBrew installation guide">
+    Go to [github.com/reisxd/TizenBrew](https://github.com/reisxd/TizenBrew) and follow the instructions there. The guide covers enabling Developer Mode on your TV, deploying the TizenBrew app via Tizen Studio, and launching it for the first time.
+  </Step>
+  <Step title="Open TizenBrew on your TV">
+    Once installed, launch TizenBrew from your TV's app list. You should see the TizenBrew home screen with any pre-loaded modules.
+  </Step>
+</Steps>
+
+## Add TizenTube as a module
+
+TizenTube ships with TizenBrew by default and should already appear on the home screen. If it does not, add it manually:
+
+<Steps>
+  <Step title="Open Module Manager">
+    From the TizenBrew home screen, navigate to **Module Manager**.
+  </Step>
+  <Step title="Add the TizenTube NPM module">
+    Select **Add module** and enter `@foxreis/tizentube` as the NPM module name. TizenBrew pulls the package directly from the NPM registry (currently at version **1.13.2**).
+  </Step>
+  <Step title="Confirm the installation">
+    Wait for TizenBrew to download and register the module. Once complete, **TizenTube** appears on the TizenBrew home screen.
+  </Step>
+  <Step title="Launch TizenTube">
+    Select **TizenTube** from the home screen. YouTube TV opens with ad blocking and SponsorBlock active.
+  </Step>
+</Steps>
+
+<Note>
+  If TizenTube was already on the home screen before you opened Module Manager, you don't need to add it again. It is already installed.
+</Note>
+
+## DIAL casting service
+
+TizenTube runs a background DIAL (Discovery and Launch) server on port **8085**. This service lets you cast YouTube content from your phone, tablet, or browser to your TV — the same way a Chromecast works.
+
+The service is registered under the name `TizenTube` on your local network. To cast manually, you can reach it at:
+
+```
+http://[TV-IP]:8085/dial/apps/YouTube
+```
+
+YouTube TV itself is launched with this URL when TizenBrew starts the module:
+
+```
+https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube
+```
+
+<Note>
+  Casting requires your TV and the casting device to be on the same local network. Your TV's IP address can usually be found in **Settings → General → Network → Network Status**.
+</Note>
+
+## Android TV
+
+If you have an Android TV or Google TV device instead of a Samsung Tizen TV, use [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt). It provides the same core features as a standalone APK and includes a built-in updater. TizenBrew is not required for Cobalt.

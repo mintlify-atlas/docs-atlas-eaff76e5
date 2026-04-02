@@ -1,0 +1,139 @@
+---
+title: "UI settings"
+description: "Customize TizenTube's appearance, screen dimming, sidebar layout, startup behaviour, and browsing options."
+---
+
+The **UI Settings** section in TizenTube Settings covers everything from theme colors and screen dimming to sidebar customization, startup navigation, and watched video filtering.
+
+## Theme customization
+
+Two config keys control the background colors of the YouTube TV interface:
+
+| Key | Default | Target element |
+|-----|---------|---------------|
+| `focusContainerColor` | `#0f0f0f` | Sidebar focus container (`ytlr-guide-response yt-focus-container`) |
+| `routeColor` | `#0f0f0f` | Main content area (`#container`) |
+
+Both keys accept any valid CSS color value — hex codes, `rgb()`, `hsl()`, named colors, etc.
+
+The defaults match YouTube TV's own dark background, making the overlay seamless. Change these if you want a distinct color behind the sidebar or main content area.
+
+## Screen dimming
+
+Screen dimming darkens the display after a period of key inactivity — but only when video playback is **paused or stopped**. If a video is currently playing, dimming does not trigger. This is useful when browsing or when audio is playing with a paused video on OLED TVs to prevent burn-in from the static UI.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `enableScreenDimming` | `false` | Toggle screen dimming on or off |
+| `dimmingTimeout` | `60` | Seconds of inactivity before the screen dims |
+| `dimmingOpacity` | `0.5` | Opacity of the dimming overlay (0.1–1.0) |
+
+**Timeout options** (seconds): 10, 20, 30, 60, 120, 180, 240, 300
+
+**Opacity options**: 10%, 20%, 30%, 40%, 50% (default), 60%, 70%, 80%, 90%, 100%
+
+<Tip>
+  Screen dimming only activates when playback is paused. For OLED TV owners, a low opacity (10%–30%) with a short timeout protects against burn-in during browsing or when the video is paused.
+</Tip>
+
+## Sidebar customization
+
+The `disabledSidebarContents` key holds an array of section IDs to hide from the YouTube TV sidebar. Any section in the list is removed from the navigation.
+
+Available section IDs:
+
+| Section name | ID value |
+|-------------|----------|
+| Search | `SEARCH` |
+| Home | `WHAT_TO_WATCH` |
+| Sports | `TROPHY` |
+| News | `NEWS` |
+| Music | `YOUTUBE_MUSIC` |
+| Podcasts | `BROADCAST` |
+| Movies & TV | `CLAPPERBOARD` |
+| Live | `LIVE` |
+| Gaming | `GAMING` |
+| Subscriptions | `SUBSCRIPTIONS` |
+| Library | `TAB_LIBRARY` |
+| More | `TAB_MORE` |
+
+## Startup behavior
+
+### Launch destination
+
+The `launchToOnStartup` key accepts a serialized endpoint object that TizenTube navigates to each time the app starts. Set it to `null` (the default) to start on YouTube TV's default screen.
+
+Available destinations:
+
+| Destination | Endpoint value |
+|------------|---------------|
+| Home | `{"browseEndpoint":{"browseId":"FEtopics"}}` |
+| Search | `{"searchEndpoint":{"query":""}}` |
+| Sports | `{"browseEndpoint":{"browseId":"FEtopics_sports"}}` |
+| News | `{"browseEndpoint":{"browseId":"FEtopics_news"}}` |
+| Music | `{"browseEndpoint":{"browseId":"FEtopics_music"}}` |
+| Podcasts | `{"browseEndpoint":{"browseId":"FEtopics_podcasts"}}` |
+| Movies & TV | `{"browseEndpoint":{"browseId":"FEtopics_movies"}}` |
+| Gaming | `{"browseEndpoint":{"browseId":"FEtopics_gaming"}}` |
+| Live | `{"browseEndpoint":{"browseId":"FEtopics_live"}}` |
+| Subscriptions | `{"browseEndpoint":{"browseId":"FEsubscriptions"}}` |
+| Library | `{"browseEndpoint":{"browseId":"FElibrary"}}` |
+| More | `{"browseEndpoint":{"browseId":"FEtopics_more"}}` |
+
+### Reload home on startup
+
+When `reloadHomeOnStartup` is `true` (the default), TizenTube refreshes the home feed each time you launch the app so you see fresh content.
+
+## Hide watched videos
+
+TizenTube can hide videos you've already watched from browse pages.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `enableHideWatchedVideos` | `false` | Enable or disable the feature |
+| `hideWatchedVideosThreshold` | `80` | Percentage watched (0–100) before a video is considered "watched" |
+| `hideWatchedVideosPages` | `[]` | Pages where hiding is applied |
+
+**Available pages** (values for `hideWatchedVideosPages`):
+
+| Page | Value |
+|------|-------|
+| Home | `home` |
+| Search Results | `search` |
+| Music | `music` |
+| Gaming | `gaming` |
+| Subscriptions | `subscriptions` |
+| Library | `library` |
+| More | `more` |
+
+## Subscriptions
+
+Set `sortSubscriptionsByAlphabet` to `true` to sort your subscription channel tabs in alphabetical order instead of the default YouTube order.
+
+## Who's Watching
+
+The Who's Watching menu is a profile switcher that TizenTube can show on launch or on exit. It is disabled by default.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `enableWhoIsWatchingMenu` | `false` | Enable the Who's Watching profile switcher |
+| `permanentlyEnableWhoIsWatchingMenu` | `false` | Always show Who's Watching on every launch |
+| `enableWhosWatchingMenuOnAppExit` | `false` | Show Who's Watching when you exit the app |
+
+## Other UI options
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `enableFixedUI` | `true` (Tizen), `false` (Cobalt) | Unlocks full-quality animations by overriding YouTube TV's low-memory device detection |
+| `showWelcomeToast` | `true` | Shows a welcome message toast on first launch |
+| `enableSigninReminder` | `false` | Shows a nudge to sign in when browsing as a guest |
+| `enableHideEndScreenCards` | `false` | Hides end screen cards shown at the end of videos |
+| `enableYouThereRenderer` | `true` | Shows the "You there?" inactivity prompt |
+| `enablePreviews` | `true` | Enables inline video previews when hovering over tiles |
+| `enableShorts` | `true` | Shows YouTube Shorts in the interface |
+| `enableLongPress` | `true` | Enables the long-press context menu on video tiles |
+| `enableHqThumbnails` | `false` | Uses `sddefault.jpg` instead of the default thumbnail quality |
+
+<Note>
+  `enableFixedUI` is `false` by default on TizenTube Cobalt builds and `true` on standard TizenBrew builds.
+</Note>

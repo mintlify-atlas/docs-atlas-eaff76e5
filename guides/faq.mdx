@@ -1,0 +1,69 @@
+---
+title: "FAQ"
+description: "Answers to frequently asked questions about TizenTube."
+---
+
+<AccordionGroup>
+
+  <Accordion title="Is TizenTube free?">
+    Yes. TizenTube is free and open source, licensed under [GPL-3.0](https://github.com/reisxd/TizenTube/blob/master/LICENSE). The source code is available on [GitHub](https://github.com/reisxd/TizenTube).
+  </Accordion>
+
+  <Accordion title="Does TizenTube work on all Samsung TVs?">
+    TizenTube works on Samsung Tizen TVs that support [TizenBrew](https://github.com/reisxd/TizenBrew). Older TV models may have limited support depending on TizenBrew compatibility. Check the TizenBrew repository for the list of supported devices.
+  </Accordion>
+
+  <Accordion title="What's the difference between TizenTube and TizenTube Cobalt?">
+    **TizenTube** runs on Samsung Tizen TVs as a TizenBrew module. **TizenTube Cobalt** is a standalone APK for Android TV and Google TV devices.
+
+    Both offer the same core features — ad blocking, SponsorBlock, DeArrow, Picture-in-Picture, speed controls, and more. Cobalt adds features that are specific to its runtime environment: auto frame rate switching and a built-in APK updater.
+  </Accordion>
+
+  <Accordion title="Will TizenTube stop working if YouTube updates their app?">
+    Possibly. TizenTube patches the YouTube TV web interface at runtime by intercepting `JSON.parse` calls. If YouTube changes the structure of its API responses, certain features may break until TizenTube is updated to match.
+
+    The TizenTube team monitors for breakage and releases fixes when needed. Join the [Discord server](https://discord.gg/m2P7v8Y2qR) or [Telegram channel](https://t.me/tizentubeofficial) to stay informed about updates.
+  </Accordion>
+
+  <Accordion title="Can I cast YouTube content to my TV using TizenTube?">
+    Yes. TizenTube includes a DIAL (Discovery and Launch) service that runs on port **8085**. You can cast from your phone's YouTube app or from a browser by connecting to:
+
+    ```
+    http://[TV-IP]:8085/dial/apps/YouTube
+    ```
+
+    Both devices must be on the same local network.
+  </Accordion>
+
+  <Accordion title="How do I reset TizenTube settings to defaults?">
+    TizenTube settings are stored in `localStorage` under the key `ytaf-configuration`. To reset them, clear the YouTube TV app data through your TV's app management menu. This deletes all saved settings and reverts TizenTube to its defaults on the next launch.
+
+    <Warning>
+      Clearing app data removes all your TizenTube settings. There is currently no way to back up or restore them.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Does TizenTube collect any data?">
+    TizenTube itself does not collect or transmit your personal data.
+
+    - **SponsorBlock** lookups use a 4-character hash prefix of the video ID. The full video ID is never sent to the server.
+    - **DeArrow** lookups send the full video ID to `sponsor.ajay.app` to retrieve branding data.
+
+    No viewing history, account information, or personal data is sent by TizenTube.
+  </Accordion>
+
+  <Accordion title="How do I request a new feature?">
+    Open an issue on the GitHub repository: [github.com/reisxd/TizenTube/issues/new](https://github.com/reisxd/TizenTube/issues/new).
+  </Accordion>
+
+  <Accordion title="Why are Shorts still appearing? I thought TizenTube blocked them.">
+    Shorts are shown by default (`enableShorts: true`). TizenTube does not hide them unless you explicitly turn them off. To hide Shorts from your feed, go to **TizenTube Settings → Miscellaneous Settings** and disable **Show Shorts**.
+  </Accordion>
+
+  <Accordion title="Where can I get help?">
+    - [Discord server](https://discord.gg/m2P7v8Y2qR)
+    - [Telegram channel](https://t.me/tizentubeofficial)
+    - [GitHub issues](https://github.com/reisxd/TizenTube/issues)
+  </Accordion>
+
+</AccordionGroup>

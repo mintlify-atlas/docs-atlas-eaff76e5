@@ -1,0 +1,63 @@
+---
+title: "Picture-in-Picture"
+description: "Watch a video in a floating overlay while browsing YouTube TV."
+---
+
+Picture-in-Picture (PiP) mode lets you keep a video playing in a small overlay in the bottom-right corner of the screen while you browse the rest of YouTube TV — searching for other videos, checking your subscriptions, or navigating the home screen.
+
+<Note>
+  PiP mode is only available when a video is currently playing.
+</Note>
+
+## Activating PiP
+
+<Steps>
+  <Step title="Start playing a video">
+    Open any video in YouTube TV and let it begin playing.
+  </Step>
+  <Step title="Open the player controls and select Mini Player">
+    In the video player controls, TizenTube adds a **Mini Player** button (shown with the clear-cookies icon). Selecting it activates PiP mode. You can also find it in the player's **Playback Settings** overlay.
+  </Step>
+  <Step title="Browse while watching">
+    The video shrinks to a floating overlay in the bottom-right corner of the screen. You can now navigate YouTube TV — search, browse your subscriptions, or use the home screen — while the video continues playing.
+  </Step>
+</Steps>
+
+## PiP window dimensions and position
+
+The PiP overlay is sized relative to your screen:
+
+| Property | Value |
+|----------|-------|
+| Width | `window.innerWidth / 3.5` |
+| Height | `window.innerHeight / 3.5` |
+| Position (top) | `68vh` |
+| Position (left) | `68vw` |
+
+On a 1920×1080 display, the PiP window is approximately 549×309 pixels, anchored near the bottom-right of the screen.
+
+## Timestamp preservation
+
+When you enter PiP mode, TizenTube captures the current playback position (`Math.floor(video.currentTime)`) and restores it when the video reloads in the PiP overlay. Playback continues from exactly where you left off.
+
+## Returning to fullscreen
+
+When PiP is active, a dedicated button appears in the YouTube TV search bar. To return to fullscreen from the search bar, navigate to the search area and press the **Right arrow** on your remote — this calls `pipToFullscreen()` and navigates back to the full video player at the current PiP timestamp.
+
+```javascript
+function pipToFullscreen() {
+  const { clickTrackingParams, commandMetadata, watchEndpoint }
+    = PlayerService.loadedPlaybackConfig;
+  watchEndpoint.startTimeSeconds
+    = Math.floor(document.querySelector('video').currentTime);
+  // navigates to the watch page at the current position
+  resolveCommand({ clickTrackingParams, commandMetadata, watchEndpoint });
+  window.isPipPlaying = false;
+}
+```
+
+The video resumes in the full player from the exact position it was at in the PiP overlay.
+
+## Interaction with video previews
+
+While PiP is active, TizenTube suppresses the inline tile preview playback (`PlaybackPreviewService`) so that hover-triggered previews do not interrupt the PiP stream.

@@ -1,0 +1,112 @@
+---
+title: "UI customization"
+description: "Themes, screen dimming, sidebar customization, startup page, and other interface settings."
+---
+
+TizenTube provides a range of interface customization options accessible under **TizenTube Settings → UI settings**.
+
+## Themes
+
+TizenTube exposes two CSS custom properties that control background colors in the YouTube TV interface:
+
+| Property | CSS target | Default |
+|----------|-----------|---------|
+| `focusContainerColor` | `ytlr-guide-response yt-focus-container` background | `#0f0f0f` |
+| `routeColor` | `#container` background | `#0f0f0f` |
+
+Both values are set via `configRead()` and injected as inline CSS at startup. You can change them in **TizenTube Settings**.
+
+## Screen dimming
+
+Screen dimming reduces the display brightness after a period of key inactivity — but only when the video is **not playing**. If a video is actively playing, the timer resets and the screen stays bright. This is intended for situations like browsing or paused playback, and is particularly useful for OLED displays where a static UI can cause burn-in.
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableScreenDimming` | `false` | Enable screen dimming |
+| `dimmingTimeout` | `60` | Seconds of inactivity before dimming (10–300s) |
+| `dimmingOpacity` | `0.5` | Dim level from 10% (very dark) to 100% (no dimming) |
+
+**Timeout options:** 10s, 20s, 30s, 1 min, 2 min, 3 min, 4 min, 5 min
+
+**Opacity options:** 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90%, 100%
+
+<Tip>
+  For OLED TVs, enable screen dimming with a low opacity (20–40%) and a short timeout (30–60s). Since dimming only activates when playback is paused, it protects against burn-in during browsing or when you step away with the video paused.
+</Tip>
+
+## Sidebar customization
+
+You can hide individual items from the YouTube TV sidebar. Hidden items are stored in the `disabledSidebarContents` array.
+
+**Available sidebar items to disable:**
+
+- Search
+- Home
+- Sports
+- News
+- Music
+- Podcasts
+- Movies & TV
+- Live
+- Gaming
+- Subscriptions
+- Library
+- More
+
+| Config key | Default |
+|-----------|---------|
+| `disabledSidebarContents` | `[]` (none hidden) |
+
+## Startup page
+
+You can configure which page YouTube TV navigates to on launch instead of the default home screen.
+
+**Available startup pages:** Search, Home, Sports, News, Music, Podcasts, Movies & TV, Gaming, Live, Subscriptions, Library, More
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `launchToOnStartup` | `null` | Page to open on launch (null = default YouTube TV behavior) |
+| `reloadHomeOnStartup` | `true` | Refresh the home feed on every app launch |
+
+## Who's Watching menu
+
+TizenTube can show the profile switcher ("Who's Watching?") screen at various points.
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableWhoIsWatchingMenu` | `false` | Show the menu on app launch |
+| `permanentlyEnableWhoIsWatchingMenu` | `false` | Always show the menu, even after selecting a profile |
+| `enableWhosWatchingMenuOnAppExit` | `false` | Show the menu when exiting the app |
+
+## Sort subscriptions alphabetically
+
+When enabled, subscription channel tabs in the sidebar are sorted alphabetically, with the currently selected tab pinned to the top.
+
+| Config key | Default |
+|-----------|---------|
+| `sortSubscriptionsByAlphabet` | `false` |
+
+## Other interface options
+
+<CardGroup cols={2}>
+  <Card title="Fixed UI" icon="wrench">
+    Applies UI fixes for YouTube TV. Enabled by default on non-Cobalt builds.
+
+    Config key: `enableFixedUI`
+  </Card>
+  <Card title="Hide end screen cards" icon="eye-slash">
+    Removes the cards that appear at the end of a video (subscribe prompts, related video cards).
+
+    Config key: `enableHideEndScreenCards` (default: `false`)
+  </Card>
+  <Card title="Long press menu" icon="hand-pointer">
+    Enables a context menu when you long-press a video tile. Provides options like adding to queue.
+
+    Config key: `enableLongPress` (default: `true`)
+  </Card>
+  <Card title="Reload home on startup" icon="rotate">
+    Refreshes the YouTube TV home feed each time the app launches to show fresh content.
+
+    Config key: `reloadHomeOnStartup` (default: `true`)
+  </Card>
+</CardGroup>

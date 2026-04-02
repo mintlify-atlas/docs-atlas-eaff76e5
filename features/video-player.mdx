@@ -1,0 +1,145 @@
+---
+title: "Video player"
+description: "Configure video quality, codec, playback speed, frame rate, previews, and more."
+---
+
+TizenTube adds several enhancements to the YouTube TV video player. All options are available under **TizenTube Settings → Video player**.
+
+<CardGroup cols={2}>
+  <Card title="Preferred quality" icon="sliders">
+    Lock playback to a specific resolution from 144p to 2160p.
+  </Card>
+  <Card title="Preferred codec" icon="microchip">
+    Force VP9, AV01, or AVC1 instead of letting YouTube decide.
+  </Card>
+  <Card title="Playback speed" icon="gauge-high">
+    Adjust the speed increment used by the speed controls button.
+  </Card>
+  <Card title="Auto frame rate" icon="film">
+    Automatically match the TV's frame rate to the video's frame rate.
+  </Card>
+</CardGroup>
+
+## Preferred video quality
+
+You can lock YouTube TV to a specific resolution. TizenTube calls `setPlaybackQualityRange()` on the YouTube player API as soon as the video starts playing.
+
+**Available options:** Auto, 2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p
+
+| Config key | Default |
+|-----------|---------|
+| `preferredVideoQuality` | `'auto'` |
+
+When set to `auto`, YouTube TV chooses the quality based on network conditions as normal.
+
+## Preferred codec
+
+TizenTube can filter `streamingData.adaptiveFormats` in the YouTube API response to only include formats for a specific video codec. Audio formats are always kept regardless of the codec preference.
+
+| Option | Config value | Description |
+|--------|-------------|-------------|
+| Any | `'any'` | No filtering — YouTube decides |
+| VP9 | `'vp9'` | VP9 video formats only |
+| AV1 | `'av01'` | AV1 video formats only |
+| H.264 | `'avc1'` | H.264/AVC video formats only |
+
+| Config key | Default |
+|-----------|---------|
+| `videoPreferredCodec` | `'any'` |
+
+<Note>
+  If no formats for the preferred codec are available for a given video, TizenTube leaves the format list unchanged so playback is not broken.
+</Note>
+
+## Playback speed
+
+When the speed controls button is enabled, press the **Blue button** on your remote (or the speed button in the player) to open a speed picker. Speeds are listed from your chosen increment step up to **5×**, in equal steps.
+
+For example, with the default increment of 0.25×, the available speeds are: 0.25×, 0.5×, 0.75×, 1.0×, 1.25×, … up to 5.0×. A special **Fix stuttering (1.0001×)** option is always shown at the bottom — it applies a minimal speed bump that can resolve audio/video sync issues on some TVs.
+
+**Available step sizes:** 0.05×, 0.1×, 0.15×, 0.2×, 0.25×, 0.3×, 0.35×, 0.4×, 0.45×, 0.5×
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `speedSettingsIncrement` | `0.25` | Step size between available speeds in the speed picker |
+| `videoSpeed` | `1` | Current playback speed (applied on every video load) |
+| `enableSpeedControlsButton` | `true` | Shows the speed controls button in the player |
+
+## Auto frame rate
+
+<Note>
+  Auto frame rate is only available on Cobalt-based builds (TVs that expose `window.h5vcc.tizentube.SetFrameRate`). The option does not appear in settings on unsupported devices.
+</Note>
+
+When enabled, TizenTube reads the video's frame rate from `getStatsForNerds()` at playback start and calls `window.h5vcc.tizentube.SetFrameRate(fps)` to switch the TV's display refresh rate to match. This eliminates judder from frame rate mismatches.
+
+You can configure a pause duration so the TV has time to switch refresh rates before playback resumes:
+
+**Pause duration options:** 0s, 0.5s, 1s, 1.5s, 2s, 2.5s, 3s, 3.5s, 4s, 4.5s, 5s
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `autoFrameRate` | `false` | Enable automatic frame rate switching |
+| `autoFrameRatePauseVideoFor` | `0` | Milliseconds to pause before resuming after a frame rate switch |
+
+When you navigate away from a video, TizenTube resets the frame rate to `0` (system default).
+
+## Video previews
+
+When you focus on a video tile, TizenTube starts inline playback after a short delay. The preview plays with sound and stops automatically.
+
+| Property | Value |
+|----------|-------|
+| Delay before starting | 3000 ms |
+| Maximum duration | 40000 ms |
+| Muted | No (plays with sound) |
+
+| Config key | Default |
+|-----------|---------|
+| `enablePreviews` | `true` |
+
+## High-quality thumbnails
+
+TizenTube replaces the default thumbnail URL for each video tile with YouTube's `sddefault.jpg` image, which has a higher resolution than the thumbnail size YouTube TV normally requests.
+
+```
+https://i.ytimg.com/vi/{videoID}/sddefault.jpg
+```
+
+| Config key | Default |
+|-----------|---------|
+| `enableHqThumbnails` | `false` |
+
+## Hide watched videos
+
+TizenTube can filter out videos you have already watched past a configurable threshold. You choose which percentage counts as "watched" and which pages the filter applies to.
+
+**Threshold options:** 0%, 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90%, 100%
+
+**Pages:** Search results, Home, Music, Gaming, Subscriptions, Library, More
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableHideWatchedVideos` | `false` | Enable watched video filtering |
+| `hideWatchedVideosThreshold` | `80` | Hide videos watched past this % |
+| `hideWatchedVideosPages` | `[]` | Pages where filtering is active |
+
+## Video queuing
+
+Long-pressing a video tile adds it to an internal queue. Queued videos appear in the **Up Next** panel when a video is playing, with a **Clear Queue** option at the top.
+
+| Config key | Default |
+|-----------|---------|
+| `enableLongPress` | `true` |
+
+## Subtitle localization
+
+TizenTube injects additional languages into the subtitle auto-translate menu that YouTube TV may not surface by default.
+
+- **Show local language** — adds your device's local language (detected from `window.yt.config_.GL`) to the **Recommended languages** section.
+- **Show other languages** — adds an **Other Languages** section containing all supported languages not already in the menu.
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableShowUserLanguage` | `true` | Add local language to subtitle menu |
+| `enableShowOtherLanguages` | `false` | Add all other supported languages to subtitle menu |

@@ -1,0 +1,87 @@
+---
+title: "Video quality and codecs"
+description: "Control preferred resolution, codec filtering, playback speed increments, and automatic frame rate switching in TizenTube."
+---
+
+TizenTube lets you set a preferred video quality, filter streams by codec, adjust speed controls, and — on Cobalt builds — automatically switch your TV's refresh rate to match the video.
+
+## Preferred quality
+
+Set your preferred resolution using the `preferredVideoQuality` config key. When you start playing a video, TizenTube calls `setPlaybackQualityRange(quality, quality)` on the YouTube player API to lock in the chosen resolution.
+
+| Label | Config value | Notes |
+|-------|-------------|-------|
+| Auto | `'auto'` | YouTube chooses quality based on network (default) |
+| 144p | `'144p'` | |
+| 240p | `'240p'` | |
+| 360p | `'360p'` | |
+| 480p | `'480p'` | |
+| 720p | `'720p'` | |
+| 1080p | `'1080p'` | |
+| 1440p | `'1440p'` | |
+| 2160p | `'2160p'` | Requires a 4K-capable TV and a stable network connection |
+
+Quality is applied once per video, as soon as playback starts. If you change the setting while a video is playing, it takes effect on the next video.
+
+<Note>
+  If the preferred quality is not available for a given video (e.g. you've selected 4K but the video was uploaded in 1080p), TizenTube falls back to the highest available quality (`'highres'`).
+</Note>
+
+<Tip>
+  1080p is a reliable default — it offers good picture quality without requiring a 4K TV or a very fast connection.
+</Tip>
+
+## Preferred codec
+
+Set your preferred codec using the `videoPreferredCodec` config key. TizenTube filters `streamingData.adaptiveFormats` to include only streams matching the selected codec. Audio tracks are always kept regardless of the codec setting.
+
+| Label | Config value | Notes |
+|-------|-------------|-------|
+| Any | `'any'` | No filtering — all formats available (default) |
+| VP9 | `'vp9'` | Open codec, widely supported on Tizen |
+| AV1 | `'av01'` | Better compression, requires hardware support |
+| AVC / H.264 | `'avc1'` | Broadest compatibility, higher bitrate |
+
+<Warning>
+  If the preferred codec has no available formats for a given video, TizenTube falls back to all formats automatically. You will not get an error or blank playback.
+</Warning>
+
+## Playback speed
+
+Press the **Blue button** on your remote (or the speed button in the player) to open the speed picker. Speeds are listed from your chosen increment up to a maximum of **5×** in equal steps. A special **Fix stuttering (1.0001×)** option always appears at the bottom — useful if you experience audio/video sync issues.
+
+The `speedSettingsIncrement` key controls the step size. Available step values:
+
+`0.05x`, `0.1x`, `0.15x`, `0.2x`, `0.25x` (default), `0.3x`, `0.35x`, `0.4x`, `0.45x`, `0.5x`
+
+The `videoSpeed` key stores the currently selected playback speed (default `1`). It is applied automatically each time a video loads.
+
+## Auto frame rate (Cobalt only)
+
+On TizenTube Cobalt, the **Auto frame rate** feature (`autoFrameRate`) automatically sets your TV's refresh rate to match the video's frame rate as soon as playback starts. This uses `window.h5vcc.tizentube.SetFrameRate(fps)`, which is only available on Cobalt builds.
+
+When you navigate away from a video, the frame rate is reset to `0` (the TV's default).
+
+### Pause duration
+
+Switching frame rates can cause a brief black screen or flash on some TVs. The `autoFrameRatePauseVideoFor` key lets you pause playback for a short duration while the switch completes:
+
+| Label | Value (ms) |
+|-------|-----------|
+| 0 seconds (default) | `0` |
+| 0.5 seconds | `500` |
+| 1 second | `1000` |
+| 1.5 seconds | `1500` |
+| 2 seconds | `2000` |
+| 2.5 seconds | `2500` |
+| 3 seconds | `3000` |
+| 3.5 seconds | `3500` |
+| 4 seconds | `4000` |
+| 4.5 seconds | `4500` |
+| 5 seconds | `5000` |
+
+Set this to `0` to switch frame rates without pausing. If you see a visual glitch during the switch, try `500` or `1000`.
+
+<Note>
+  Auto frame rate has no effect on non-Cobalt (standard TizenBrew) builds. The setting is stored but ignored when `window.h5vcc.tizentube.SetFrameRate` is not available.
+</Note>

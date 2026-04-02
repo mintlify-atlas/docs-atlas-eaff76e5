@@ -1,0 +1,72 @@
+---
+title: "Troubleshooting"
+description: "Solutions to common issues with TizenTube on Tizen TVs and TizenTube Cobalt on Android TV."
+---
+
+<AccordionGroup>
+
+  <Accordion title="Ads are still showing">
+    **Check that ad blocking is enabled.** Open **TizenTube Settings** and confirm **Ad Blocker** (`enableAdBlock`) is turned on.
+
+    If it is already enabled, some ad types may still slip through. TizenTube blocks ads by patching `JSON.parse` to remove ad-related fields (`adPlacements`, `playerAds`, `adSlots`, `adSlotRenderer`, and Shorts ad entries) from YouTube's API responses. Ads that do not arrive through this path are not currently blocked — this is a known limitation of the patching approach.
+
+    Try restarting the app: navigate back to the TizenBrew home screen and relaunch TizenTube.
+  </Accordion>
+
+  <Accordion title="SponsorBlock isn't skipping segments">
+    Work through this checklist:
+
+    1. Open **TizenTube Settings** and confirm **SponsorBlock** (`enableSponsorBlock`) is on.
+    2. Check that the specific category you expect to be skipped is enabled — for example, `enableSponsorBlockSponsor` for sponsor segments.
+    3. Check whether the category is listed in **Manual skip categories** (`sponsorBlockManualSkips`). The defaults are `intro`, `outro`, and `filler`. Categories in this list show a skip prompt instead of auto-skipping — TizenTube will not skip automatically.
+    4. SponsorBlock fetches segment data from `https://sponsor.ajay.app/api` on every video load. Make sure your TV has working internet access.
+    5. Some videos have no community-submitted segments. If no data is returned for a video, nothing will be skipped.
+  </Accordion>
+
+  <Accordion title="TizenTube is not appearing on the TizenBrew home screen">
+    TizenTube is included with TizenBrew by default, but may need to be added manually:
+
+    1. Open **TizenBrew Module Manager**.
+    2. Select **Add module** and enter `@foxreis/tizentube`.
+    3. Wait for the installation to complete.
+    4. Restart TizenBrew — TizenTube should now appear on the home screen.
+
+    See [TizenBrew setup](/guides/tizenbrew-setup) for full instructions.
+  </Accordion>
+
+  <Accordion title="DeArrow titles or thumbnails aren't loading">
+    1. Open **TizenTube Settings** and confirm **DeArrow** (`enableDeArrow`) is on.
+    2. DeArrow fetches data from `https://sponsor.ajay.app/api/branding` for each video. If your TV has no internet access or the request fails silently, titles will not be replaced.
+    3. Not all videos have community-submitted DeArrow titles. If none exist for a video, the original YouTube title is shown.
+    4. Thumbnail replacement (`enableDeArrowThumbnails`) is **disabled by default**. To replace thumbnails as well, go to **TizenTube Settings** and enable **DeArrow thumbnails** separately.
+  </Accordion>
+
+  <Accordion title="Picture-in-Picture isn't working">
+    - PiP requires a video to be currently playing. Make sure you are watching a video before trying to activate it.
+    - Activate PiP using the **Mini Player** button in the video player transport controls (added by TizenTube). It is also accessible from the player's **Playback Settings** overlay.
+    - Once PiP is active, a button appears in the search bar. To return to fullscreen, navigate to the search bar and press the **Right arrow** on your remote.
+  </Accordion>
+
+  <Accordion title="Video quality isn't changing">
+    - The `preferredVideoQuality` setting only takes effect when a new video starts playing. Changing the setting during playback does not affect the current video.
+    - If the preferred quality is not available for a video (for example, a video that was not uploaded in 4K), the player falls back to the highest available quality.
+    - `2160p` requires a 4K TV and sufficient bandwidth. If neither is available, the player will use a lower resolution.
+  </Accordion>
+
+  <Accordion title="Settings are being reset">
+    TizenTube stores its configuration in `localStorage` under the key `ytaf-configuration`. Settings persist across sessions as long as the YouTube TV app data is intact.
+
+    If your TV was factory reset or the YouTube TV app data was cleared (for example, through the TV's app management menu), all settings revert to their defaults.
+
+    <Warning>
+      There is currently no settings export or import functionality. If your settings are wiped, you will need to reconfigure TizenTube manually.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Auto frame rate is not available">
+    Auto frame rate (`autoFrameRate`) is only available on **TizenTube Cobalt** (Android TV). It requires `window.h5vcc.tizentube.SetFrameRate` to be present in the runtime environment, which is specific to the Cobalt browser used by TizenTube Cobalt.
+
+    This feature is not available on the standard Tizen TV version of TizenTube. If you do not see it in settings, you are likely running the Tizen TV version.
+  </Accordion>
+
+</AccordionGroup>

@@ -1,0 +1,89 @@
+{
+  "projectType": "general",
+  "projectName": "TizenTube",
+  "projectDescription": "A TizenBrew module for Samsung Tizen TVs that removes YouTube ads, integrates SponsorBlock segment skipping, and adds features like Picture-in-Picture, DeArrow, and customizable themes.",
+  "theme": "almond",
+  "primaryColor": "#FF0000",
+  "lightColor": "#FF4444",
+  "darkColor": "#CC0000",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/ad-blocker",
+              "features/sponsorblock",
+              "features/dearrow",
+              "features/picture-in-picture",
+              "features/video-player",
+              "features/ui-customization"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings-overview",
+              "configuration/sponsorblock-settings",
+              "configuration/video-quality",
+              "configuration/ui-settings"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/tizenbrew-setup",
+              "guides/updates",
+              "guides/troubleshooting",
+              "guides/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Ad blocker that removes video ads, banner ads, masthead ads, and Shorts ads on YouTube TV",
+    "SponsorBlock integration with per-category auto-skip and manual skip support",
+    "DeArrow support for community-sourced video titles and thumbnails",
+    "Picture-in-Picture (PiP) mode for watching while browsing",
+    "Preferred video quality selection (144p–2160p) and codec preference (VP9, AV1, AVC)",
+    "Customizable UI themes with focus container and route color customization",
+    "Video previews on hover/focus for browse tiles",
+    "Hide watched videos by page and configurable threshold",
+    "Playback speed controls with configurable increments",
+    "Automatic frame rate switching (TizenTube Cobalt)",
+    "Subtitle localization — adds user local language and extended language list",
+    "Screen dimming with configurable timeout and opacity",
+    "Auto-updater for TizenTube Cobalt",
+    "Internationalization (i18n) support via i18next",
+    "Video queuing — add videos to a queue from the browse screen",
+    "Sort subscriptions alphabetically",
+    "Customizable sidebar contents and startup landing page"
+  ],
+  "publicApiSurface": [
+    "configRead(key) — reads a configuration value from localStorage",
+    "configWrite(key, value) — writes a configuration value to localStorage",
+    "configChangeEmitter — event emitter for config changes",
+    "SponsorBlockHandler class — handles SponsorBlock segment fetching and skipping",
+    "enablePip() — activates Picture-in-Picture mode",
+    "pipToFullscreen() — restores PiP video to fullscreen",
+    "checkForUpdates(showNoUpdateToast) — checks GitHub for latest TizenTube Cobalt release",
+    "getComprehensiveLanguageList() — returns map of ISO language codes to localized names",
+    "getCountryLanguage(countryCode) — infers language from ISO 3166-1 country code",
+    "PreferredQualityHandler class — manages preferred video quality application",
+    "DIAL service (service.js) — Express server exposing DIAL protocol for YouTube cast/launch",
+    "modernUI(update, parameters) — renders TizenTube settings modal in YouTube TV UI",
+    "optionShow(parameters, update) — renders a settings sub-menu options panel"
+  ]
+}

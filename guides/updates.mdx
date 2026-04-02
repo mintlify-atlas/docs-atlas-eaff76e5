@@ -1,0 +1,60 @@
+---
+title: "Updating TizenTube"
+description: "How to update TizenTube on Tizen TVs and how the built-in auto-updater works on TizenTube Cobalt."
+---
+
+How you update TizenTube depends on which version you are running.
+
+<CardGroup cols={2}>
+  <Card title="TizenTube (Tizen TV)" icon="tv">
+    Updated via TizenBrew's NPM module manager.
+  </Card>
+  <Card title="TizenTube Cobalt (Android TV)" icon="mobile">
+    Includes a built-in auto-updater that checks GitHub on startup.
+  </Card>
+</CardGroup>
+
+## TizenTube on Tizen TVs
+
+TizenBrew manages the TizenTube module lifecycle. To update, open TizenBrew's **Module Manager** and check for a newer version of `@foxreis/tizentube`. TizenBrew pulls the latest release from the NPM registry and reinstalls the module automatically.
+
+You do not need to sideload anything manually — TizenBrew handles the download and reload.
+
+## TizenTube Cobalt on Android TV
+
+TizenTube Cobalt includes a built-in updater that checks the [TizenTubeCobalt GitHub releases](https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest) each time the app starts.
+
+### How it works
+
+On startup, Cobalt checks whether the `enableUpdater` config key is `true` and whether the `dontCheckUpdateUntil` timestamp is in the past. If both conditions are met, it fetches the latest release from GitHub.
+
+If a newer version is available, a modal appears with:
+
+- The latest version number
+- Your current version
+- The release date
+- The release notes
+
+You have two options:
+
+- **Update Now** — downloads the correct APK for your device and installs it
+- **Remind Me Later** — snoozes the update check for 24 hours
+
+The updater is architecture-aware: it downloads `arm64.apk` for `arm64-v8a` devices and `arm.apk` for all other architectures.
+
+### Manual update check
+
+To check for updates at any time, go to **TizenTube Settings → TizenTube Cobalt Updater → Check for Updates**. If you are already on the latest version, a toast notification confirms it.
+
+### Disabling automatic update checks
+
+To turn off automatic update checks, open **TizenTube Settings → TizenTube Cobalt Updater** and disable **Check for updates on startup**. This sets `enableUpdater` to `false`. You can still check for updates manually at any time.
+
+| Config key | Default | Description |
+|-----------|---------|-------------|
+| `enableUpdater` | `true` | Enables automatic update checks on startup |
+| `dontCheckUpdateUntil` | `0` | Unix timestamp; update check is skipped until this time has passed |
+
+<Tip>
+  If you select **Remind Me Later**, the app will not check for updates again for 24 hours. After that window, the check runs automatically on the next startup.
+</Tip>

@@ -1,0 +1,55 @@
+---
+title: "Introduction"
+description: "What TizenTube is, how it works, and what it can do for you."
+---
+
+TizenTube is a [TizenBrew](https://github.com/reisxd/TizenBrew) module (NPM package `@foxreis/tizentube`) that runs as a userscript inside YouTube TV on Samsung Tizen TVs. It removes all YouTube ads and adds a suite of features — SponsorBlock, DeArrow, Picture-in-Picture, speed controls, quality settings, and more — all without modifying the TV's firmware.
+
+## How it works
+
+TizenTube injects a userscript into the YouTube TV web app via TizenBrew. The script intercepts `JSON.parse` calls to strip ad-related data from YouTube's API responses before they reach the player, effectively removing ads at the data level. On top of ad removal, TizenTube enables features that YouTube TV disables on low-end devices (such as video previews) and adds entirely new capabilities through its own settings menu.
+
+## Features
+
+<CardGroup cols={2}>
+  <Card title="Ad blocker" icon="shield" href="/features/ad-blocker">
+    Removes video ads, banner ads, masthead ads, and Shorts ads by stripping ad data from YouTube responses.
+  </Card>
+  <Card title="SponsorBlock" icon="forward" href="/features/sponsorblock">
+    Automatically skips or manually prompts to skip sponsored segments, intros, outros, interaction reminders, self-promos, previews, music offtopic sections, and highlights.
+  </Card>
+  <Card title="DeArrow" icon="eye-slash" href="/features/dearrow">
+    Replaces clickbait titles and thumbnails with community-sourced alternatives. Thumbnail replacement is optional and disabled by default.
+  </Card>
+  <Card title="Picture-in-Picture" icon="clone" href="/features/picture-in-picture">
+    Watch a video in a floating overlay while browsing the YouTube TV interface.
+  </Card>
+  <Card title="Video player controls" icon="sliders" href="/features/video-player">
+    Set a preferred video quality, preferred codec, playback speed, speed increment, and automatic frame rate switching (Cobalt only).
+  </Card>
+  <Card title="UI customization" icon="palette" href="/features/ui-customization">
+    Custom focus and route colors, screen dimming with configurable timeout and opacity, sidebar content control, and a "Who Is Watching" menu.
+  </Card>
+  <Card title="Video previews" icon="play" href="/features/video-player#video-previews">
+    Enables sound-on video previews, a feature YouTube TV disables on devices it considers low-end.
+  </Card>
+  <Card title="Quality-of-life improvements" icon="sparkles" href="/configuration/settings-overview">
+    Previous/next buttons, long-press actions, hide watched videos, hide end-screen cards, speed controls button, and more.
+  </Card>
+</CardGroup>
+
+## Android TV
+
+Looking for an Android TV version? [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt) brings all TizenTube features to Android TV devices. Download the latest release from the [releases page](https://github.com/reisxd/TizenTubeCobalt/releases/latest).
+
+## Community
+
+Join the community to get help, share feedback, and follow updates:
+
+- [Discord server](https://discord.gg/m2P7v8Y2qR)
+- [Telegram channel](https://t.me/tizentubeofficial)
+- [GitHub repository](https://github.com/reisxd/TizenTube)
+
+## License
+
+TizenTube is open source, licensed under [GPL-3.0](https://github.com/reisxd/TizenTube/blob/master/LICENSE).

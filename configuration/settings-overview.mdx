@@ -1,0 +1,94 @@
+---
+title: "Settings overview"
+description: "A complete reference of every TizenTube configuration key, its type, default value, and what it controls."
+---
+
+TizenTube settings are accessible directly inside YouTube TV in two ways:
+
+- **Green button** on your remote control — opens the TizenTube Settings panel instantly from anywhere in YouTube TV (keyCode 404).
+- **YouTube TV Settings menu** — TizenTube injects a **TizenTube** category as the first item in the standard YouTube TV settings page.
+
+Changes take effect immediately without restarting the app.
+
+## Storage
+
+All settings are stored in the browser's `localStorage` under the key `ytaf-configuration` as a JSON object. You can inspect or manually edit this value in a browser console if needed:
+
+```javascript
+// Read the full config
+JSON.parse(localStorage['ytaf-configuration']);
+
+// Write a single key
+const cfg = JSON.parse(localStorage['ytaf-configuration']);
+cfg.preferredVideoQuality = '1080p';
+localStorage['ytaf-configuration'] = JSON.stringify(cfg);
+```
+
+<Warning>
+  Editing `localStorage` directly bypasses TizenTube's change event system. Restart the app after manual edits to ensure settings are applied correctly.
+</Warning>
+
+## Complete configuration reference
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `enableAdBlock` | boolean | `true` | Enable ad blocking |
+| `enableSponsorBlock` | boolean | `true` | Enable SponsorBlock segment skipping |
+| `enableSponsorBlockToasts` | boolean | `true` | Show toast notifications when a segment is skipped |
+| `sponsorBlockManualSkips` | array | `['intro', 'outro', 'filler']` | Categories shown as a manual skip prompt instead of auto-skipping |
+| `enableSponsorBlockSponsor` | boolean | `true` | Auto-skip sponsor segments |
+| `enableSponsorBlockIntro` | boolean | `true` | Auto-skip intro segments |
+| `enableSponsorBlockOutro` | boolean | `true` | Auto-skip outro segments |
+| `enableSponsorBlockInteraction` | boolean | `true` | Auto-skip interaction reminders |
+| `enableSponsorBlockSelfPromo` | boolean | `true` | Auto-skip self-promotion segments |
+| `enableSponsorBlockPreview` | boolean | `true` | Auto-skip preview/recap segments |
+| `enableSponsorBlockMusicOfftopic` | boolean | `true` | Auto-skip non-music sections in music videos |
+| `enableSponsorBlockFiller` | boolean | `false` | Auto-skip filler content |
+| `enableSponsorBlockHighlight` | boolean | `true` | Show a "Skip to Highlight" button in the player transport controls |
+| `videoSpeed` | number | `1` | Default playback speed |
+| `preferredVideoQuality` | string | `'auto'` | Preferred quality level (e.g. `'1080p'`) |
+| `enableDeArrow` | boolean | `true` | Enable DeArrow community title replacement |
+| `enableDeArrowThumbnails` | boolean | `false` | Enable DeArrow community thumbnail replacement |
+| `focusContainerColor` | string | `'#0f0f0f'` | Background color of the sidebar focus container |
+| `routeColor` | string | `'#0f0f0f'` | Background color of the main content area |
+| `enableFixedUI` | boolean | `true` on Tizen, `false` on Cobalt | Enable UI fixes that remove low-memory restrictions from YouTube TV |
+| `enableHqThumbnails` | boolean | `false` | Use higher-quality thumbnails (`sddefault.jpg`) |
+| `enableChapters` | boolean | `true` | Enable video chapter markers |
+| `enableLongPress` | boolean | `true` | Enable long-press context menu |
+| `enableShorts` | boolean | `true` | Show YouTube Shorts in the interface |
+| `dontCheckUpdateUntil` | number | `0` | Unix epoch timestamp — skip the update check until this time |
+| `enableWhoIsWatchingMenu` | boolean | `false` | Enable the Who's Watching profile switcher |
+| `permanentlyEnableWhoIsWatchingMenu` | boolean | `false` | Always show Who's Watching on launch |
+| `enableWhosWatchingMenuOnAppExit` | boolean | `false` | Show Who's Watching when exiting the app |
+| `enableShowUserLanguage` | boolean | `true` | Add the user's local language to the subtitle menu |
+| `enableShowOtherLanguages` | boolean | `false` | Show all available languages in the subtitle menu |
+| `showWelcomeToast` | boolean | `true` | Show a welcome toast on first launch |
+| `enablePreviousNextButtons` | boolean | `true` | Show previous and next buttons in the video player |
+| `enableSuperThanksButton` | boolean | `false` | Show the Super Thanks button in the player |
+| `enableSpeedControlsButton` | boolean | `true` | Show the speed controls button in the player |
+| `enablePatchingVideoPlayer` | boolean | `true` | Enable video player UI patching |
+| `enablePreviews` | boolean | `true` | Enable inline video previews on browse tiles |
+| `enableHideWatchedVideos` | boolean | `false` | Hide videos you've already watched |
+| `hideWatchedVideosThreshold` | number | `80` | Percentage watched before a video is hidden (0–100) |
+| `hideWatchedVideosPages` | array | `[]` | Pages where watched videos are hidden |
+| `enableHideEndScreenCards` | boolean | `false` | Hide end screen cards |
+| `enableYouThereRenderer` | boolean | `true` | Show the "You there?" inactivity prompt |
+| `lastAnnouncementCheck` | number | `0` | Timestamp of the last announcement check |
+| `enableScreenDimming` | boolean | `false` | Enable screen dimming after inactivity |
+| `dimmingTimeout` | number | `60` | Seconds of inactivity before the screen dims |
+| `dimmingOpacity` | number | `0.5` | Screen opacity when dimmed (0.1–1.0) |
+| `enablePaidPromotionOverlay` | boolean | `true` | Show the paid promotion disclosure overlay |
+| `speedSettingsIncrement` | number | `0.25` | Step size for the speed controls button |
+| `videoPreferredCodec` | string | `'any'` | Preferred video codec (`'any'`, `'vp9'`, `'av01'`, `'avc1'`) |
+| `launchToOnStartup` | null \| string | `null` | Serialized endpoint object to navigate to on startup; `null` means no redirect |
+| `reloadHomeOnStartup` | boolean | `true` | Reload the home feed each time the app starts |
+| `disabledSidebarContents` | array | `[]` | Array of sidebar section IDs to hide |
+| `enableUpdater` | boolean | `true` | Auto-check for updates on startup (Cobalt only) |
+| `autoFrameRate` | boolean | `false` | Automatically match the TV refresh rate to the video frame rate (Cobalt only) |
+| `autoFrameRatePauseVideoFor` | number | `0` | Milliseconds to pause playback while the frame rate switches (0–5000) |
+| `enableSigninReminder` | boolean | `false` | Show a sign-in reminder nudge for guest users |
+| `sortSubscriptionsByAlphabet` | boolean | `false` | Sort subscription channel tabs alphabetically |
+
+<Note>
+  Keys marked **Cobalt only** (`enableUpdater`, `autoFrameRate`, `autoFrameRatePauseVideoFor`) are only functional on TizenTube Cobalt builds that expose `window.h5vcc.tizentube`. They are stored in config on all builds but have no effect otherwise.
+</Note>
